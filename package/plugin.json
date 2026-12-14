@@ -1,0 +1,35 @@
+{
+  "format": "penteract-plugin",
+  "manifestVersion": 2,
+  "id": "vrchat.character-importer",
+  "name": "Penteract VRChat Character Importer",
+  "version": "0.2.0",
+  "summary": "Import a VRChat avatar from this PC and use it as an NPC, a ragdoll or your own character model.",
+  "author": { "name": "Penteract" },
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "tags": ["ui", "library"],
+  "contributes": { "panels": "panels/", "slots": "slots/" },
+  "settings": [
+    {
+      "key": "cacheFolder",
+      "label": "VRChat cache folder",
+      "type": "string",
+      "default": "",
+      "maxLength": 260,
+      "placeholder": "Leave empty to use VRChat's own cache folder."
+    },
+    {
+      "key": "readUnknownFiles",
+      "label": "Read files whose names say nothing",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "showSkippedFiles",
+      "label": "List every file that was not read",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}

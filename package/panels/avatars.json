@@ -1,0 +1,17 @@
+{
+  "id": "avatars",
+  "title": "VRChat characters",
+  "search": { "label": "Find an avatar", "placeholder": "Pick your VRChat avatars folder." },
+  "actions": [
+    {
+      "id": "find-avatars",
+      "label": "Find avatars",
+      "action": "readLocalFolder"
+    },
+    {
+      "id": "read-avatar",
+      "label": "Read avatar file",
+      "action": "readLocalFile"
+    }
+  ]
+}

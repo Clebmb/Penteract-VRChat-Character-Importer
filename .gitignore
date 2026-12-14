@@ -1,0 +1,20 @@
+# Installed and generated folders.
+node_modules/
+dist/
+test-results/
+playwright-report/
+.tmp/
+
+# Avatar files that were downloaded or given for testing. Never copied into this repository.
+*.vrca
+*.vrcw
+*.unity3d
+*.bundle
+*.vrm
+avatars/
+
+# Output of a fixture generator. The generator source in this folder stays.
+test-fixtures/**/*.glb
+test-fixtures/**/*.json
+test-fixtures/**/*.bin
+*.glb

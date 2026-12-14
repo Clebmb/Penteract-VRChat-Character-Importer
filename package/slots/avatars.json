@@ -1,0 +1,6 @@
+{
+  "id": "avatars",
+  "slot": "playerModels",
+  "panel": "avatars",
+  "source": { "label": "VRChat importer", "icon": "▣" }
+}
