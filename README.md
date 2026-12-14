@@ -9,9 +9,9 @@ settings. It reads the files already on this PC. It asks for no account, no pass
 - Panel: **VRChat characters** (Plugins → Installed → Penteract VRChat Character Importer → Open)
 - Slot: **Get More Models** in the character model menu (wheel settings → Preferences → Player Model)
 
-The Unity reading — UnityFS, SerializedFile, type trees, meshes, textures, materials — is the core of
-[Penteract Unity Scene Importer](https://github.com/Clebmb/Penteract-Unity-Scene-Importer).
-`src/unity-core.ts` is this plugin's single door to it, so a bundle is read in one place and not twice.
+The Unity reading — UnityFS, SerializedFile, type trees, meshes, textures, materials — is the core of the
+Penteract Unity Scene Importer plugin. `src/unity-core.ts` is this plugin's single door to it, so a bundle is read in
+one place and not twice.
 
 ## What the plugin does
 
