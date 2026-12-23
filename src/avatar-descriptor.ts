@@ -104,10 +104,11 @@ export interface ReadFile {
 export function readSerializedFiles(
   bytes: Uint8Array,
   path = "",
+  decryptionKey?: Uint8Array,
 ): { readonly ok: true; readonly kind: "bundle" | "serialized"; readonly files: ReadFile[] } | { readonly ok: false; readonly message: string } {
   try {
     if (isUnityFs(bytes)) {
-      const archive = openUnityFs(bytes);
+      const archive = openUnityFs(bytes, decryptionKey ? { decryptionKey } : undefined);
       const files: ReadFile[] = [];
       for (const node of archive.nodes) {
         if (!node.serialized) continue;
@@ -210,8 +211,8 @@ function monoScriptNames(file: SerializedFile, problems: string[]): Map<number, 
  * reader can identify. A readable file with no descriptor is `ok: true` with a problem that says so, because the
  * person still needs to know what is inside it.
  */
-export function readAvatarBundle(bytes: Uint8Array, path = ""): AvatarBundleResult {
-  const opened = readSerializedFiles(bytes, path);
+export function readAvatarBundle(bytes: Uint8Array, path = "", decryptionKey?: Uint8Array): AvatarBundleResult {
+  const opened = readSerializedFiles(bytes, path, decryptionKey);
   if (!opened.ok) return { ok: false, message: opened.message };
   const files = opened.files;
   const kind = opened.kind;

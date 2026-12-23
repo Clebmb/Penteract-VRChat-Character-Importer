@@ -181,8 +181,8 @@ function blendShapeNames(mesh: UnityObject): string[] {
  * A renderer with no mesh, a mesh with no bind poses, a bone with no humanoid slot and a mesh with no bounds each add
  * a sentence with the object it belongs to. None of them is silent, and none of them is patched with a stand-in.
  */
-export function readAvatarBody(bytes: Uint8Array, path = ""): BodyRead {
-  const opened = readSerializedFiles(bytes, path);
+export function readAvatarBody(bytes: Uint8Array, path = "", decryptionKey?: Uint8Array): BodyRead {
+  const opened = readSerializedFiles(bytes, path, decryptionKey);
   if (!opened.ok) return opened;
   const skinnedMeshes: SkinnedMesh[] = [];
   const problems: string[] = [];

@@ -63,10 +63,12 @@ export function looksLikeAvatarBundle(bytes: Uint8Array): boolean {
 /** The bytes each listed row was built from, so its button can place that exact file without a second read. */
 const rowBytes = new Map<string, { readonly path: string; readonly name: string; readonly bytes: Uint8Array }>();
 
-export function avatarRows(files: readonly { readonly path: string; readonly bytes: Uint8Array }[]): PluginLocalRow[] {
-  const listing = listAvatars(files);
+function avatarRowsFromListing(
+  files: readonly { readonly path: string; readonly bytes: Uint8Array }[],
+  listingRows: ReturnType<typeof listAvatars>["rows"],
+): PluginLocalRow[] {
   const byPath = new Map(files.map((file) => [file.path, file.bytes]));
-  return listing.rows.map((row, index) => {
+  return listingRows.map((row, index) => {
     const bytes = byPath.get(row.path);
     if (bytes) rowBytes.set(row.id, { path: row.path, name: row.name, bytes });
     const painted = bytes
@@ -87,6 +89,10 @@ export function avatarRows(files: readonly { readonly path: string; readonly byt
   });
 }
 
+export function avatarRows(files: readonly { readonly path: string; readonly bytes: Uint8Array }[]): PluginLocalRow[] {
+  return avatarRowsFromListing(files, listAvatars(files).rows);
+}
+
 /**
  * The filler: one row per avatar the picked folder (or file) holds, and one sentence when there is nothing to list.
  *
@@ -103,8 +109,17 @@ export function avatarRowFiller(source: PluginLocalRowSource): PluginLocalRowFil
       note: `No avatar bundle in ${where}: ${files.length} file${files.length === 1 ? " was" : "s were"} checked and none starts with “UnityFS”.`,
     };
   const listed = bundles.slice(0, PLUGIN_LOCAL_ROWS_LIMITS.rows);
-  const rows = avatarRows(listed.map((file) => ({ path: file.path, bytes: file.bytes })));
+  const listedFiles = listed.map((file) => ({ path: file.path, bytes: file.bytes }));
+  const listing = listAvatars(listedFiles);
+  const rows = avatarRowsFromListing(listedFiles, listing.rows);
   const left = bundles.length - listed.length;
+  if (!rows.length && listing.refused.length) {
+    const reasons = [...new Set(listing.refused.map((entry) => entry.reason))].slice(0, 2).join(" ");
+    return {
+      rows: [],
+      note: `${bundles.length} avatar bundle${bundles.length === 1 ? "" : "s"} in ${where}, but no avatar row could be built: ${reasons}`,
+    };
+  }
   return {
     rows,
     note: left

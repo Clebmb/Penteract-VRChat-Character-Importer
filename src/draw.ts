@@ -117,11 +117,11 @@ function heightOf(json: GlbJson, bin: Uint8Array): number | null {
  * Nothing is placed and nothing is scaled here; the caller hands the GLB to the loader it already uses for player models
  * and prefabs, which is what puts the avatar in the viewport.
  */
-export function drawAvatar(bytes: Uint8Array, path = ""): AvatarDraw {
+export function drawAvatar(bytes: Uint8Array, path = "", decryptionKey?: Uint8Array): AvatarDraw {
   if (!bytes.length) return { ok: false, message: "The avatar file is empty, so there is nothing to draw." };
   let read: ReturnType<typeof importUnityBundle>;
   try {
-    read = importUnityBundle(bytes, { name: path });
+    read = importUnityBundle(bytes, { name: path, ...(decryptionKey ? { decryptionKey } : {}) });
   } catch (error) {
     return {
       ok: false,

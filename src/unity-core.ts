@@ -41,3 +41,10 @@ export {
   type UnityFsArchive,
   type UnityFsNode,
 } from "../../unity-scene-importer/src/unityfs";
+export {
+  VRCHAT_UNITYCN_SALT,
+  decryptUnityCnBlock,
+  deriveVrchatWorldKey,
+  parseUnityCnKey,
+  vrchatBlueprintIdIn,
+} from "../../unity-scene-importer/src/unity-cn";

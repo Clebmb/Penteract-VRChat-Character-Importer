@@ -71,11 +71,12 @@ export function listAvatar(
   bytes: Uint8Array,
   path: string,
   sizeBytes = bytes.length,
+  decryptionKey?: Uint8Array,
 ): { readonly ok: true; readonly row: AvatarListingRow } | { readonly ok: false; readonly reason: string } {
-  const read = readAvatarBundle(bytes, path);
+  const read = readAvatarBundle(bytes, path, decryptionKey);
   if (!read.ok) return { ok: false, reason: read.message };
-  const body = readAvatarBody(bytes, path);
-  const rig = readAvatarRig(bytes, path);
+  const body = readAvatarBody(bytes, path, decryptionKey);
+  const rig = readAvatarRig(bytes, path, decryptionKey);
   const descriptor = read.read.avatars[0] ?? null;
   const heightFromMesh = body.ok ? body.body.heightMetres : null;
   const heightMetres = heightFromMesh ?? descriptor?.eyeHeight ?? null;
@@ -130,12 +131,12 @@ export function listingRowSentence(row: AvatarListingRow): string {
  * Rows for a list of files. A file that is not a bundle is refused by name, and the rest still list.
  */
 export function listAvatars(
-  files: readonly { readonly path: string; readonly bytes: Uint8Array }[],
+  files: readonly { readonly path: string; readonly bytes: Uint8Array; readonly decryptionKey?: Uint8Array }[],
 ): AvatarListing {
   const rows: AvatarListingRow[] = [];
   const refused: { path: string; reason: string }[] = [];
   for (const file of files) {
-    const listed = listAvatar(file.bytes, file.path, file.bytes.length);
+    const listed = listAvatar(file.bytes, file.path, file.bytes.length, file.decryptionKey);
     if (listed.ok) rows.push(listed.row);
     else refused.push({ path: file.path, reason: listed.reason });
   }

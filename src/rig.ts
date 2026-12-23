@@ -347,8 +347,8 @@ export function retargetRig(bones: readonly RigBone[]): RigRetarget {
 }
 
 /** Read the rig out of one avatar file. */
-export function readAvatarRig(bytes: Uint8Array, path = ""): RigRead {
-  const opened = readSerializedFiles(bytes, path);
+export function readAvatarRig(bytes: Uint8Array, path = "", decryptionKey?: Uint8Array): RigRead {
+  const opened = readSerializedFiles(bytes, path, decryptionKey);
   if (!opened.ok) return opened;
   const problems: string[] = [];
   const files: ReadFile[] = opened.files;
